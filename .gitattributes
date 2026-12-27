@@ -1,0 +1,5 @@
+# Keep the bytes used by the verification manifest on every checkout.
+experiments/*.py -text diff
+experiments/*.ps1 -text diff
+experiments/*.txt -text diff
+experiments/*.json -text diff
