@@ -17,15 +17,38 @@ Only `Z24_reverse.py` needs the two pip packages. Skip installation for the othe
 
 ## File integrity
 
-The manifest covers 32 Python files, three PowerShell helpers, one transcript and three JSON certificates. Use this check before reproducing a run. Different end-of-line conventions can change a digest.
+The manifest covers 33 Python files, three PowerShell helpers, one transcript and three JSON certificates. Use this check before reproducing a run. Different end-of-line conventions can change a digest.
 
 ```sh
-python -B -c "import csv,hashlib,pathlib; rows=list(csv.DictReader(open('MANIFEST.csv',encoding='utf-8'))); bad=[r['file'] for r in rows if hashlib.sha256(pathlib.Path(r['file']).read_bytes()).hexdigest()!=r['sha256']]; print(len(rows),bad); assert len(rows)==39 and not bad"
+python -B -c "import csv,hashlib,pathlib; rows=list(csv.DictReader(open('MANIFEST.csv',encoding='utf-8'))); bad=[r['file'] for r in rows if hashlib.sha256(pathlib.Path(r['file']).read_bytes()).hexdigest()!=r['sha256']]; print(len(rows),bad); assert len(rows)==40 and not bad"
 ```
 
 ## Commands and coverage
 
-The [README](README.md) gives the short run. Run other historical Python checks with `python -B experiments/FILENAME.py` using the names in [MANIFEST.csv](MANIFEST.csv). The prefix example defines functions only. The following cases have special requirements.
+The [README](README.md) gives the short run. For the November audit, use the isolated procedure below. Run other historical Python checks with `python -B experiments/FILENAME.py` using the names in [MANIFEST.csv](MANIFEST.csv). The prefix example defines functions only. The following cases have special requirements.
+
+### November 2026 audit
+
+`experiments/collatz_audit.py` is the original Python 3.10+ standard-library script from 25 November 2026. The standalone file and archived copy match the original SHA-256 manifest. The historical report mentioned by the script is outside this repository.
+
+**Run a copy in a fresh directory.** The program overwrites `audit_results.json` and `survival_levels.csv` next to the script. The JSON and terminal output can include local paths for Lean and Lake. Review them before sharing. From the repository root, use these commands to make a fresh working copy and repeat the original run.
+
+```sh
+python -B -c "from pathlib import Path; from shutil import copyfile; p=Path('audit-run'); p.mkdir(); copyfile('experiments/collatz_audit.py',p/'collatz_audit.py')"
+python -B audit-run/collatz_audit.py --blocks 16 --scan 1000000
+```
+
+Use another empty directory if `audit-run` exists. In the reference run, the residue tree and the direct scan agreed at depths 0 through 16 for all 500,000 positive odd starts up to one million. At depth 16 the tree contains 43,046,721 classes modulo 2 × 16^16. The least positive representative is 517,841,339,369, outside the direct scan. The audit also checks periodic prefixes, compression identities and a bounded rational interval search.
+
+The rerun with CPython 3.13.9 reproduced the original 17 data rows byte for byte. The SHA-256 of the CSV including its UTF-8 signature is `31d31b2f6692136bd5030c6441de73a709ebdb1f90077510c9fd50ca94610c73`. The JSON differed only in Python version and elapsed time on this machine. Other environments can also differ in the Lean and Lake fields.
+
+For a second check, compare all classes at depths 1 through 7 using the two implementations.
+
+```sh
+python -B -c "from itertools import product; from experiments import collatz_audit as a, prefix_residues as p; assert __debug__; assert all(sorted(a.cylinder(tuple(j for c in w for j in a.BLOCKS[c]))[0] for w in product('PQR',repeat=k))==p.residues(k)[0] for k in range(1,8)); print('3279 classes matched')"
+```
+
+These are finite checks. They do not rule out an infinite trajectory for a larger start.
 
 ### Aligned blocks and witnesses
 
@@ -86,4 +109,4 @@ L51 quick mode omits both mask sieves. L52 quick mode checks the range construct
 
 Record the Git commit, OS, interpreter and package versions, command, range, random seeds, worker count, exit status, skipped checks, elapsed time, output and input digests. Retain the script's fixed seeds, for example 122129 in L29–L30. Compare integer outputs and certificate contents before comparing decimal columns. In L32 the FFT is numerical. Match it to the tolerances in the source.
 
-During preparation, all 31 original Python scripts exited successfully in at least one mode using the environment above. The initial run used H1 small, L33 analysis-only, L51 quick, L52 quick with recut and the other scripts' defaults. The extracted prefix example was checked on residues modulo 32 and the Q example. The full L33, L51 and L52 commands and the two standalone helpers above also ran successfully. The L52 full run printed `PASS all 390 sets (390, 1845469458, 304984, 2)`. No broad H1 search or independent proof certification is implied.
+For the first release, all 31 original Python scripts exited successfully in at least one mode using the environment above. The initial run used H1 small, L33 analysis-only, L51 quick, L52 quick with recut and the other scripts' defaults. The extracted prefix example was checked on residues modulo 32 and the Q example. The full L33, L51 and L52 commands and the two standalone helpers above also ran successfully. The L52 full run printed `PASS all 390 sets (390, 1845469458, 304984, 2)`. No broad H1 search or independent proof certification is implied.

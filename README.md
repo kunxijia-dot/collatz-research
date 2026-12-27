@@ -24,12 +24,14 @@ Writing the odd state as `n = 2y − 1` turns an allowed block into `16y_next = 
 
 | Stage | Question | Where to look |
 | --- | --- | --- |
-| Prefixes and H1 | Which residue classes survive aligned blocks? | [Prefix functions](experiments/prefix_residues.py) · [Small regression](experiments/Collatz_H1.py) |
+| Prefixes and H1 | Which residue classes survive aligned blocks? | [Original audit](experiments/collatz_audit.py) · [Prefix functions](experiments/prefix_residues.py) · [Small regression](experiments/Collatz_H1.py) |
 | L16–L21 | Which inequalities, rank tests and witnesses can be checked exactly? | [L16–L17 certificate](experiments/L16_L17_Certificate.py) · [L20–L21](experiments/verify_L20_L21.py) |
 | L22–L24 | How do restricted words and the separate Z-number model compare? | [L22–L23](experiments/verify_L22.py) · [Reverse check](experiments/Z24_reverse.py) |
 | L27–L33 | How are repeats, Fourier tests and a finite difference search related? | [L29–L30](experiments/verify_L29_L30.py) · [L33](experiments/verify_L33.py) |
 | L34–L42 | Which equalities, shifts and trajectory constructions survive the finite tests? | [L37](experiments/verify_L37.py) · [L39](experiments/verify_L39.py) · [L42](experiments/verify_L42.py) |
 | L43–L52 | What constraints do ratios, loops and position sets impose? | [L48](experiments/verify_L48.py) · [L51](experiments/verify_L51.py) · [L52](experiments/verify_L52.py) |
+
+The [November 2026 audit](experiments/collatz_audit.py) compares a residue tree with a direct scan of odd starts. Its [reproduction instructions](REPRODUCE.md#november-2026-audit) explain the output files and the finite scope of the results.
 
 ## Reproduce and interpret
 
@@ -39,6 +41,6 @@ A successful assertion records a check at the stated parameters. A mathematical 
 
 ## Provenance and reuse
 
-This is a research snapshot. It contains 31 historical Python files and one Python example extracted from the research log. The stage labels follow the original notes. Some scripts cover multiple stages. The repository makes no claim of complete historical coverage, peer review or priority. Generative AI assisted with derivations, programming and organization. The manuscript and private notes are excluded.
+This is a research snapshot. It contains 32 historical Python files and one Python example extracted from the research log. The stage labels follow the original notes. Some scripts cover multiple stages. The repository makes no claim of complete historical coverage, peer review or priority. Generative AI assisted with derivations, programming and organization. The manuscript and private notes are excluded.
 
 When reporting a result, cite the commit, script, exact command, parameter bounds and environment. Include any skipped checks. Code and accompanying software documentation are available under the [MIT License](LICENSE).

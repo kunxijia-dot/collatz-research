@@ -10,3 +10,6 @@ Thumbs.db
 *.zip
 *.pdf
 *.tex
+/audit-run/
+/experiments/audit_results.json
+/experiments/survival_levels.csv

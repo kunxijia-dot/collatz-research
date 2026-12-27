@@ -1,4 +1,5 @@
 file,stage,purpose,sha256
+experiments/collatz_audit.py,Early,Exact block residues and finite audit recovered from 2026-11-25,e0ce165d3d679c6f8fcc044be4dc757951e1d6f34aed8dc7d8a74f2ee890fc96
 experiments/Collatz_H1.py,H1,"Aligned triples, lifts and small or large finite checks",b42ec2d70df66cf1becf8a90de54065a28ae136247a3e63c8b25fa738619a105
 experiments/H1_MITM.ps1,L20-L21,Meet-in-the-middle search and small direct regression,ef6869ba97c0176eeaf91c478803cea340417cdb86ee3ee4dd250b47bed03bc4
 experiments/H1_search.txt,L20-L21,Historical search transcript read by verify_L20_L21.py,523e69d0b8387c2697fd656e282747fb84e7c65c5dd42e7e7a682aabd808610a
